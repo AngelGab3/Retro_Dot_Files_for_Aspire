@@ -27,9 +27,9 @@ tooltip label {
 }
 
 /* Cápsulas agrupadas estilo Liquid Glass ligero (sin blur en vivo) */
-.modules-left,
-.modules-center,
-.modules-right {
+window#waybar.bottom .modules-left,
+window#waybar.bottom .modules-center,
+window#waybar.top .modules-right {
     background-color: @surface_glass;
     border: 1px solid @border_soft;
     border-radius: 18px;
