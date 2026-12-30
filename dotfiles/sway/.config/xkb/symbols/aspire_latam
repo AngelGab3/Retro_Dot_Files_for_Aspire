@@ -1,0 +1,9 @@
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "latam(basic)"
+    name[Group1] = "Spanish (Latin American — Aspire interno)";
+
+    // Remapeo temporal para teclas físicas dañadas (l y Enter)
+    replace key <CAPS> { [ l, L, l, L ] };
+    replace key <RTSH> { [ Return ] };
+};
