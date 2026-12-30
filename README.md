@@ -137,7 +137,11 @@ Retro_Dot_Files_for_Aspire/
 │   ├── 03-instalar-sway.sh      # Instala Sway + Waybar + herramientas base .deb
 │   ├── 04-desplegar-dotfiles.sh # Nerd Font (4 pesos) + assets + cargo build + Stow
 │   ├── 05-instalar-v2-deps.sh   # SwayNC, wlogout, Papirus, Rust, Fastfetch, fuentes UI
-│   └── 06-estilizar-lightdm.sh  # LightDM con fondo Sequoia, Papirus-Dark y gato cozy
+│   ├── 06-estilizar-lightdm.sh  # LightDM con fondo Sequoia, Papirus-Dark y gato cozy
+│   ├── 07-blindar-ssh-wifi.sh   # Estabilidad SSH y desactivación power-save Wi-Fi
+│   ├── 08-sistema-energia-luks.sh # Polkit energía, tapa sin suspender y LUKS TPM 2.0 (clevis)
+│   ├── 09-impresora-dcpt310.sh  # Brother DCP-T310 vía CUPS + Avahi (LAN/Tailscale AirPrint)
+│   └── 10-acceso-remoto-y-monitor.sh # Tailscale headless + Moonlight VA-API (monitor Mac)
 └── dotfiles/                    # Paquetes modulares GNU Stow (--no-folding)
     ├── sway/                    # Compositor (latam, gestos, atajos v2)
     ├── waybar/                  # Dock flotante inferior en cápsulas redondeadas
@@ -225,6 +229,10 @@ ssh -t tesla@192.168.100.54 '~/Aspire/scripts/04-desplegar-dotfiles.sh'
 - **Video Intel UHD 600:** aceleración VA-API iHD verificada para `H.264`, `HEVC` y `VP9` (sin `AV1`, bloqueado en Firefox ESR).
 - **Wi-Fi `ath10k` + TLP:** `/etc/tlp.d/99-aspire-wifi.conf` (`WIFI_PWR_ON_AC=off`, `WIFI_PWR_ON_BAT=off`) evita caídas de SSH/ARP en batería.
 - **Validación headless por SSH:** `WLR_BACKENDS=headless sway -C -c ~/.config/sway/config` (ya integrado en `aspire-doctor`).
+- **Tapa cerrada sin suspender y energía confiable:** `08-sistema-energia-luks.sh` configura `/etc/systemd/logind.conf.d/99-aspire-lid.conf` (`HandleLidSwitch*=ignore`, recargado vía `SIGHUP`), una regla Polkit para apagar/reiniciar/suspender sin bloqueos por inhibidores, y en Sway `bindswitch` apaga solo `eDP-1` al cerrar la tapa. Los botones de `wlogout` delegan en `~/Scripts/power-action.sh` y se lanzan desde `~/Scripts/power-menu.sh` cerrando SwayNC primero.
+- **Auto-desbloqueo LUKS con TPM 2.0 (`clevis-tpm2`):** `08-sistema-energia-luks.sh` retira `dropbear-initramfs` (no práctico sin Ethernet) y vincula la partición `crypto_LUKS` al chip TPM 2.0 interno (`/dev/tpmrm0`, PCR `sha256: 0,1,7`). Tu contraseña LUKS original sigue activa como respaldo.
+- **Impresora Wi-Fi AirPrint (Brother DCP-T310):** `09-impresora-dcpt310.sh` habilita multiarch `i386`, instala el driver oficial `dcpt310pdrv`, configura CUPS/Avahi para red local y Tailscale (`Port 631`, `IdleExitTimeout 0`, `Allow @LOCAL`, `Allow 100.64.0.0/10`) y registra una regla `udev` + `aspire-printer-sync` que desactiva el autosuspend USB (`USB_EXCLUDE_PRINTER=1`) y auto-vincula/habilita la cola `DCPT310` cada vez que conectas o reconectas la impresora. Interfaz web: `http://Aspire.local:631`.
+- **Acceso remoto P2P y monitor secundario Mac:** `10-acceso-remoto-y-monitor.sh` instala **Tailscale** en modo headless (`tailscaled`, WireGuard P2P que atraviesa CGNAT) y **Moonlight-Qt** (`~/Scripts/mac-monitor.sh`) con decodificación VA-API (`iHD`) sobre Wayland para recibir una pantalla virtual `1366×768` desde Mac (`BetterDisplay` + `Sunshine`).
 
 ---
 

@@ -154,7 +154,11 @@ bindsym Shift+Print exec $scripts/screenshot.sh sf
 # Bloqueo y menú de energía (wlogout con iconos SVG teñidos)
 bindsym $mod+Escape exec swaylock -C ~/.cache/aspire-theme/swaylock.conf
 bindsym $mod+Shift+r reload
-bindsym $mod+Shift+e exec wlogout -l ~/.config/wlogout/layout -C ~/.cache/aspire-theme/wlogout.css -b 5 -T 260 -B 260 -L 160 -R 160
+bindsym $mod+Shift+e exec $scripts/power-menu.sh
+
+# Tapa cerrada: apagar pantalla interna sin suspender (compatible con impresión en red)
+bindswitch --reload --locked lid:on output eDP-1 power off
+bindswitch --reload --locked lid:off output eDP-1 power on
 
 # Teclas multimedia y brillo (OSD nativo en Rust -> barra en SwayNC)
 bindsym --locked XF86AudioRaiseVolume exec $bin/aspire-osd vol-up

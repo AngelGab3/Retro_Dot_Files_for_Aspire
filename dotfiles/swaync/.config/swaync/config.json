@@ -92,7 +92,7 @@
         },
         {
           "label": "󰐥",
-          "command": "wlogout -l ~/.config/wlogout/layout -C ~/.cache/aspire-theme/wlogout.css -b 5 -T 260 -B 260 -L 160 -R 160"
+          "command": "~/Scripts/power-menu.sh"
         }
       ]
     }
