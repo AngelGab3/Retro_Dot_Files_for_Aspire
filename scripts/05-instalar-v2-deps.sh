@@ -57,12 +57,12 @@ apt-get install -y --no-install-recommends "${TO_INSTALL[@]}"
 
 step "[3/4] Configurando permisos de brillo (regla udev backlight)"
 cat > /etc/udev/rules.d/90-backlight.rules <<'EOF'
-ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
+ACTION=="add|change", SUBSYSTEM=="backlight", RUN+="/usr/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/usr/bin/chmod g+w /sys/class/backlight/%k/brightness"
 EOF
 if [[ -n "${SUDO_USER:-}" && "${SUDO_USER}" != "root" ]]; then
   usermod -aG video "${SUDO_USER}" || true
 fi
-udevadm control --reload-rules && udevadm trigger --subsystem-match=backlight || true
+udevadm control --reload-rules && udevadm trigger --action=add --subsystem-match=backlight && udevadm settle || true
 
 step "[4/4] Limpieza y verificación de versiones"
 apt-get autoremove -y
