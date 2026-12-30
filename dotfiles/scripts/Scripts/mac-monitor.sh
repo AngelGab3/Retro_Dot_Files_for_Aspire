@@ -11,5 +11,5 @@ if [[ ! -x "${MOONLIGHT_BIN}" ]]; then
 fi
 
 export LIBVA_DRIVER_NAME=iHD
-export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORM=xcb
 exec "${MOONLIGHT_BIN}" "$@"

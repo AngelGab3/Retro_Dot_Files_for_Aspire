@@ -63,7 +63,7 @@ cat > /usr/share/applications/moonlight.desktop <<'EOF'
 Type=Application
 Name=Moonlight (Monitor Mac)
 Comment=Cliente de pantalla secundaria con decodificación VA-API
-Exec=env LIBVA_DRIVER_NAME=iHD QT_QPA_PLATFORM=wayland /usr/local/bin/moonlight
+Exec=env LIBVA_DRIVER_NAME=iHD QT_QPA_PLATFORM=xcb /usr/local/bin/moonlight
 Icon=video-display
 Terminal=false
 Categories=Network;RemoteAccess;
