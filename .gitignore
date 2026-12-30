@@ -1,0 +1,8 @@
+.DS_Store
+*.iso
+*SHA256SUMS*
+*.swp
+*.bak
+*.tmp
+.env
+rust/target/

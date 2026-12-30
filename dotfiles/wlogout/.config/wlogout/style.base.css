@@ -1,0 +1,55 @@
+/* Aspire Shell v2 — wlogout con iconos SVG teñidos dinámicamente */
+/* Variables y __ICONS_DIR__ inyectados por aspire-theme */
+
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "Inter", "Noto Sans", "JetBrainsMono Nerd Font", sans-serif;
+}
+
+window {
+    background-color: @overlay_bg;
+}
+
+button {
+    color: @fg;
+    background-color: @surface_glass;
+    border: 1px solid @border_soft;
+    border-radius: 22px;
+    margin: 12px;
+    background-repeat: no-repeat;
+    background-position: center 40%;
+    background-size: 36%;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 180ms ease;
+}
+
+button:focus,
+button:active,
+button:hover {
+    background-color: @accent_soft;
+    border: 2px solid @accent;
+    color: @fg;
+    outline-style: none;
+}
+
+#lock {
+    background-image: image(url("__ICONS_DIR__/lock.svg"));
+}
+
+#logout {
+    background-image: image(url("__ICONS_DIR__/logout.svg"));
+}
+
+#suspend {
+    background-image: image(url("__ICONS_DIR__/suspend.svg"));
+}
+
+#reboot {
+    background-image: image(url("__ICONS_DIR__/reboot.svg"));
+}
+
+#shutdown {
+    background-image: image(url("__ICONS_DIR__/shutdown.svg"));
+}

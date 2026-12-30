@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/aspire-core",
+    "crates/aspire-theme",
+    "crates/aspire-pomo",
+    "crates/aspire-osd",
+    "crates/aspire-wall",
+    "crates/aspire-doctor",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+aspire-core = { path = "crates/aspire-core" }
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

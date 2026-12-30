@@ -1,0 +1,203 @@
+/* Aspire Shell v2 — Dock flotante inferior en cápsulas redondeadas */
+/* Variables inyectadas por aspire-theme en ~/.cache/aspire-theme/waybar.css */
+
+* {
+    border: none;
+    font-family: "Inter", "Noto Sans", "JetBrainsMono Nerd Font", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+tooltip {
+    background-color: @bg_glass;
+    color: @fg;
+    border: 1px solid @border_soft;
+    border-radius: 14px;
+    padding: 8px 10px;
+}
+
+tooltip label {
+    color: @fg;
+}
+
+/* Cápsulas agrupadas estilo Liquid Glass ligero (sin blur en vivo) */
+.modules-left,
+.modules-center,
+.modules-right {
+    background-color: @surface_glass;
+    border: 1px solid @border_soft;
+    border-radius: 18px;
+    padding: 3px 6px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.20);
+}
+
+#custom-cat,
+#mode,
+#clock,
+#custom-pomo,
+#custom-reading,
+#pulseaudio,
+#backlight,
+#memory,
+#battery,
+#custom-swaync,
+#tray {
+    padding: 4px 10px;
+    margin: 1px 2px;
+    border-radius: 13px;
+    color: @fg;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+#custom-cat:hover,
+#clock:hover,
+#custom-pomo:hover,
+#custom-reading:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#custom-swaync:hover {
+    background-color: @hover_bg;
+}
+
+/* Emblema del gato cozy */
+#custom-cat {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 16px;
+    color: @accent;
+    background-color: @accent_soft;
+    padding: 3px 12px;
+}
+
+#custom-cat:hover {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+/* Workspaces en píldoras suaves */
+#workspaces {
+    padding: 1px 2px;
+}
+
+#workspaces button {
+    padding: 3px 9px;
+    margin: 1px 2px;
+    border-radius: 12px;
+    background-color: transparent;
+    color: @muted;
+    min-width: 18px;
+    transition: all 180ms ease;
+}
+
+#workspaces button:hover {
+    background-color: @hover_bg;
+    color: @fg;
+}
+
+#workspaces button.focused {
+    background-color: @accent;
+    color: @on_accent;
+    padding: 3px 14px;
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+    color: @on_accent;
+}
+
+#mode {
+    background-color: @accent2;
+    color: @on_accent;
+}
+
+/* Centro: reloj + Pomodoro nativo en Rust */
+#clock {
+    font-weight: 700;
+    padding: 4px 13px;
+}
+
+#custom-pomo {
+    color: @muted;
+    font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+    font-size: 11.5px;
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+#custom-pomo.work,
+#custom-pomo.focus {
+    background-color: @accent;
+    color: @on_accent;
+}
+
+#custom-pomo.break {
+    background-color: @green;
+    color: @on_accent;
+}
+
+#custom-pomo.paused {
+    background-color: @accent2;
+    color: @on_accent;
+}
+
+/* Modo lectura */
+#custom-reading {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    color: @muted;
+}
+
+#custom-reading.active {
+    background-color: @accent2;
+    color: @on_accent;
+}
+
+#pulseaudio {
+    color: @fg;
+}
+
+#pulseaudio.muted {
+    color: @muted;
+}
+
+#backlight {
+    color: @accent2;
+}
+
+#memory {
+    color: @blue;
+}
+
+#battery {
+    color: @green;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @accent2;
+}
+
+#battery.warning:not(.charging) {
+    background-color: @accent2;
+    color: @on_accent;
+}
+
+#battery.critical:not(.charging) {
+    background-color: @red;
+    color: @on_accent;
+}
+
+#custom-swaync {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 14px;
+    color: @accent;
+    padding: 4px 11px;
+}
+
+#tray {
+    padding: 2px 6px;
+}

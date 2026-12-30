@@ -1,0 +1,10 @@
+[package]
+name = "aspire-pomo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+aspire-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true

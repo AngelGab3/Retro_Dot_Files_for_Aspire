@@ -1,0 +1,17 @@
+# Zathura — Lector PDF ultraligero con paleta dinámica / e-ink (Aspire Shell v2)
+set selection-clipboard clipboard
+set window-title-basename true
+set statusbar-h-padding 8
+set statusbar-v-padding 6
+set page-padding 6
+set font "JetBrainsMono Nerd Font 10"
+
+# Colores sincronizados por aspire-theme (incluye modo papel e-ink en Modo Lectura)
+include ~/.cache/aspire-theme/zathura.conf
+
+# Atajos cómodos
+map J zoom out
+map K zoom in
+map r reload
+map R rotate
+map i recolor

@@ -1,0 +1,100 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "bottom",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 12,
+  "control-center-margin-bottom": 56,
+  "control-center-margin-right": 12,
+  "control-center-margin-left": 0,
+  "notification-2fa-action": true,
+  "notification-inline-replies": false,
+  "notification-icon-size": 42,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "timeout": 4,
+  "timeout-low": 2,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "relative-timestamps": true,
+  "control-center-width": 360,
+  "control-center-height": 620,
+  "notification-window-width": 340,
+  "keyboard-shortcuts": true,
+  "image-visibility": "when-available",
+  "transition-time": 180,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "script-fail-notify": false,
+  "widgets": [
+    "title",
+    "dnd",
+    "mpris",
+    "volume",
+    "backlight",
+    "buttons-grid",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "󰄛  Aspire Control",
+      "clear-all-button": true,
+      "button-text": "Limpiar"
+    },
+    "dnd": {
+      "text": "No Molestar"
+    },
+    "mpris": {
+      "image-size": 68,
+      "image-radius": 12
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": false
+    },
+    "backlight": {
+      "label": "󰃠",
+      "device": "intel_backlight"
+    },
+    "buttons-grid": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "󰖩",
+          "command": "foot --app-id=aspire-float --title='Wi-Fi' -e nmtui"
+        },
+        {
+          "label": "󰂯",
+          "command": "blueman-manager"
+        },
+        {
+          "label": "󱎫",
+          "command": "~/.local/bin/aspire-pomo focus-toggle"
+        },
+        {
+          "label": "󰂺",
+          "command": "~/.local/bin/aspire-osd reading-toggle"
+        },
+        {
+          "label": "󰏘",
+          "command": "~/.local/bin/aspire-theme menu"
+        },
+        {
+          "label": "󰸉",
+          "command": "~/.local/bin/aspire-wall pick"
+        },
+        {
+          "label": "󰠮",
+          "command": "~/Scripts/quick-note.sh"
+        },
+        {
+          "label": "󰐥",
+          "command": "wlogout -l ~/.config/wlogout/layout -C ~/.cache/aspire-theme/wlogout.css -b 5 -T 260 -B 260 -L 160 -R 160"
+        }
+      ]
+    }
+  }
+}

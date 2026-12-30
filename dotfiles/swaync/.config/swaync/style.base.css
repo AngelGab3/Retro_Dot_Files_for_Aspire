@@ -1,0 +1,232 @@
+/* Aspire Shell v2 — SwayNC Control Center & Notificaciones */
+/* Variables inyectadas por aspire-theme en ~/.cache/aspire-theme/swaync.css */
+
+* {
+    font-family: "Inter", "Noto Sans", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12.5px;
+    color: @fg;
+}
+
+.control-center {
+    background: @bg_glass;
+    border: 1px solid @border_soft;
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0px 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+.control-center-list {
+    background: transparent;
+}
+
+.control-center-list-placeholder {
+    opacity: 0.55;
+    color: @muted;
+    padding: 18px;
+}
+
+.notification-row {
+    outline: none;
+    margin: 4px 0px;
+}
+
+.notification {
+    background: @surface_glass;
+    border: 1px solid @border_soft;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin: 4px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.notification.critical {
+    border-color: @red;
+}
+
+.notification-content {
+    background: transparent;
+    padding: 2px 4px;
+}
+
+.summary {
+    font-weight: 700;
+    font-size: 13px;
+    color: @fg;
+}
+
+.body {
+    color: @muted;
+    font-size: 12px;
+}
+
+.time {
+    color: @muted;
+    font-size: 11px;
+}
+
+/* Barra de progreso para OSD (Volumen / Brillo) */
+.notification progress,
+.notification progressbar trough {
+    border-radius: 999px;
+    min-height: 6px;
+    background: @surface_alt;
+}
+
+.notification progressbar progress {
+    border-radius: 999px;
+    background: @accent;
+}
+
+.close-button {
+    background: @surface_alt;
+    color: @fg;
+    border-radius: 50%;
+    min-width: 22px;
+    min-height: 22px;
+    margin: 4px;
+}
+
+.close-button:hover {
+    background: @red;
+    color: @on_accent;
+}
+
+/* Título */
+.widget-title {
+    margin: 2px 4px 10px 4px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.widget-title > button {
+    background: @surface_alt;
+    color: @fg;
+    border: 1px solid @border_soft;
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+}
+
+.widget-title > button:hover {
+    background: @accent;
+    color: @on_accent;
+}
+
+/* DND Switch */
+.widget-dnd {
+    background: @surface;
+    border: 1px solid @border_soft;
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin: 4px 0px 8px 0px;
+}
+
+.widget-dnd > switch {
+    border-radius: 999px;
+    background: @surface_alt;
+    min-width: 44px;
+    min-height: 22px;
+}
+
+.widget-dnd > switch:checked {
+    background: @accent;
+}
+
+.widget-dnd > switch slider {
+    background: @fg;
+    border-radius: 50%;
+    min-width: 18px;
+    min-height: 18px;
+    margin: 2px;
+}
+
+/* Reproductor MPRIS */
+.widget-mpris {
+    background: @surface;
+    border: 1px solid @border_soft;
+    border-radius: 16px;
+    padding: 10px;
+    margin: 4px 0px 8px 0px;
+}
+
+.widget-mpris-player {
+    background: transparent;
+    border-radius: 12px;
+}
+
+.widget-mpris-title {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.widget-mpris-subtitle {
+    color: @muted;
+    font-size: 11.5px;
+}
+
+/* Sliders Volumen / Brillo */
+.widget-volume,
+.widget-backlight {
+    background: @surface;
+    border: 1px solid @border_soft;
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin: 4px 0px;
+}
+
+.widget-volume label,
+.widget-backlight label {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 15px;
+    color: @accent;
+    margin-right: 8px;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+    background: @surface_alt;
+    border-radius: 999px;
+    min-height: 7px;
+}
+
+.widget-volume scale highlight,
+.widget-backlight scale highlight {
+    background: @accent;
+    border-radius: 999px;
+}
+
+.widget-volume scale slider,
+.widget-backlight scale slider {
+    background: @fg;
+    border-radius: 50%;
+    min-width: 15px;
+    min-height: 15px;
+}
+
+/* Rejilla de acciones rápidas (4x2) */
+.widget-buttons-grid {
+    background: @surface;
+    border: 1px solid @border_soft;
+    border-radius: 16px;
+    padding: 8px;
+    margin: 8px 0px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: @surface_alt;
+    color: @fg;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 16px;
+    padding: 8px 4px;
+    margin: 3px;
+    min-width: 48px;
+    min-height: 38px;
+    transition: all 150ms ease;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: @accent;
+    color: @on_accent;
+}
