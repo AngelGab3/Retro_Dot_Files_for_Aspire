@@ -14,7 +14,7 @@ fi
 
 step() { printf '\n==> %s\n' "$1"; }
 
-step "[1/3] Actualizando índices APT"
+step "[1/4] Actualizando índices APT"
 apt-get update
 
 CORE_V2=(
@@ -52,10 +52,19 @@ for pkg in "${OPT_CANDIDATES[@]}"; do
   fi
 done
 
-step "[2/3] Instalando paquetes nativos v2 (--no-install-recommends)"
+step "[2/4] Instalando paquetes nativos v2 (--no-install-recommends)"
 apt-get install -y --no-install-recommends "${TO_INSTALL[@]}"
 
-step "[3/3] Limpieza y verificación de versiones"
+step "[3/4] Configurando permisos de brillo (regla udev backlight)"
+cat > /etc/udev/rules.d/90-backlight.rules <<'EOF'
+ACTION=="add", SUBSYSTEM=="backlight", RUN+="/bin/chgrp video /sys/class/backlight/%k/brightness", RUN+="/bin/chmod g+w /sys/class/backlight/%k/brightness"
+EOF
+if [[ -n "${SUDO_USER:-}" && "${SUDO_USER}" != "root" ]]; then
+  usermod -aG video "${SUDO_USER}" || true
+fi
+udevadm control --reload-rules && udevadm trigger --subsystem-match=backlight || true
+
+step "[4/4] Limpieza y verificación de versiones"
 apt-get autoremove -y
 apt-get clean
 
