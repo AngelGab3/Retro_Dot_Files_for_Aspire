@@ -210,6 +210,7 @@ set -euo pipefail
 export PATH="/usr/sbin:/sbin:/usr/bin:/bin"
 
 QUEUE="DCPT310"
+FAST_QUEUE="DCPT310_Rapida"
 USB_URI=""
 
 for _ in 1 2 3 4 5 6; do
@@ -240,25 +241,34 @@ if [[ -n "${USB_URI}" ]]; then
     -D "Brother DCP-T310" \
     -L "Aspire Wi-Fi" \
     -o printer-is-shared=true \
-    -o printer-error-policy=retry-job
+    -o printer-error-policy=retry-job \
+    -o BRResolution=PlainNormal \
+    -o BRMonoColor=Color
+  lpadmin -p "${FAST_QUEUE}" -E -v "${USB_URI}" "${PPD_FLAG}" "${PPD_VAL}" \
+    -D "Brother DCP-T310 Rápida (B/N)" \
+    -L "Aspire Wi-Fi" \
+    -o printer-is-shared=true \
+    -o printer-error-policy=retry-job \
+    -o BRResolution=PlainFast \
+    -o BRMonoColor=Mono
   DEFAULT_LINE="$(lpstat -d 2>/dev/null || true)"
   if ! grep -q ": " <<<"${DEFAULT_LINE}"; then
     lpadmin -d "${QUEUE}" || true
   fi
-  cupsenable "${QUEUE}" || true
-  cupsaccept "${QUEUE}" || true
-  echo "Cola '${QUEUE}' vinculada, compartida y habilitada."
+  cupsenable "${QUEUE}" "${FAST_QUEUE}" || true
+  cupsaccept "${QUEUE}" "${FAST_QUEUE}" || true
+  echo "Colas '${QUEUE}' y '${FAST_QUEUE}' vinculadas, compartidas y habilitadas."
 else
-  if lpstat -p "${QUEUE}" >/dev/null 2>&1; then
-    lpadmin -p "${QUEUE}" \
-      -o printer-is-shared=true \
-      -o printer-error-policy=retry-job || true
-    cupsenable "${QUEUE}" || true
-    cupsaccept "${QUEUE}" || true
-    echo "Brother DCP-T310 no está conectada por USB aún. Cola '${QUEUE}' preparada y compartida; se auto-vinculará al conectar el cable."
-  else
-    echo "Brother DCP-T310 no está conectada por USB aún. Al conectar el cable USB, udev creará y compartirá la cola '${QUEUE}' automáticamente."
-  fi
+  for q in "${QUEUE}" "${FAST_QUEUE}"; do
+    if lpstat -p "${q}" >/dev/null 2>&1; then
+      lpadmin -p "${q}" \
+        -o printer-is-shared=true \
+        -o printer-error-policy=retry-job || true
+      cupsenable "${q}" || true
+      cupsaccept "${q}" || true
+    fi
+  done
+  echo "Brother DCP-T310 no está conectada por USB aún. Al conectar el cable USB, udev sincronizará '${QUEUE}' y '${FAST_QUEUE}' automáticamente."
 fi
 EOF
 chmod 755 /usr/local/sbin/aspire-printer-sync
